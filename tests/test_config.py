@@ -77,6 +77,10 @@ def test_max_retries_is_integer():
     assert isinstance(get_max_retries(read_config(CONFIG_PATH)), int)
 
 
+def test_max_retries_is_not_negative():
+    assert get_max_retries(read_config(CONFIG_PATH)) >= 0
+
+
 def test_missing_file_is_reported(tmp_path):
     with pytest.raises(FileNotFoundError):
         read_config(tmp_path / "missing.ini")
