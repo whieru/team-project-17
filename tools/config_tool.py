@@ -25,7 +25,7 @@ def get_run_mode(config: ConfigParser) -> str:
     return value
 
 
-def get_timeout(config: ConfigParser) -> int:
+def get_request_timeout(config: ConfigParser) -> int:
     """Return the request timeout in seconds."""
     return config.getint("service", "timeout")
 

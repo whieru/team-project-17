@@ -2,11 +2,12 @@ from pathlib import Path
 
 import pytest
 
+from tools import config_tool
 from tools.config_tool import (
     get_effective_timeout,
     get_max_retries,
+    get_request_timeout,
     get_run_mode,
-    get_timeout,
     read_config,
 )
 
@@ -60,8 +61,12 @@ def test_obsolete_mode_key_is_removed():
     assert not read_config(CONFIG_PATH).has_option("service", "mode")
 
 
-def test_timeout_is_positive():
-    assert get_timeout(read_config(CONFIG_PATH)) > 0
+def test_request_timeout_is_positive():
+    assert get_request_timeout(read_config(CONFIG_PATH)) > 0
+
+
+def test_old_timeout_helper_name_is_removed():
+    assert not hasattr(config_tool, "get_timeout")
 
 
 def test_effective_timeout_adds_shutdown_grace_period():
