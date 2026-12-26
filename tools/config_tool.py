@@ -3,6 +3,8 @@
 from configparser import ConfigParser
 from pathlib import Path
 
+VALID_RUN_MODES = {"production", "draft"}
+
 
 def read_config(path: str | Path = "config.ini") -> ConfigParser:
     """Read config.ini and ensure that the [service] section exists."""
@@ -12,6 +14,15 @@ def read_config(path: str | Path = "config.ini") -> ConfigParser:
     if not parser.has_section("service"):
         raise ValueError("Configuration section [service] is missing")
     return parser
+
+
+def get_run_mode(config: ConfigParser) -> str:
+    """Return a validated service run mode."""
+    value = config.get("service", "run_mode")
+    if value not in VALID_RUN_MODES:
+        allowed = ", ".join(sorted(VALID_RUN_MODES))
+        raise ValueError(f"Unsupported run_mode {value!r}; allowed: {allowed}")
+    return value
 
 
 def get_timeout(config: ConfigParser) -> int:
