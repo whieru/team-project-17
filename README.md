@@ -6,7 +6,7 @@
 ## Параметры сервиса
 
 - `project`: `lab18_17`;
-- `mode`: `draft`;
+- `mode`: `production`;
 - `timeout`: `30` секунд;
 - `max_retries`: число повторных попыток.
 

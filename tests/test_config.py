@@ -23,6 +23,11 @@ def test_mode_is_allowed():
     assert config.get("service", "mode") in {"draft", "production"}
 
 
+def test_mode_is_production():
+    config = read_config(CONFIG_PATH)
+    assert config.get("service", "mode") == "production"
+
+
 def test_timeout_is_positive():
     assert get_timeout(read_config(CONFIG_PATH)) > 0
 
