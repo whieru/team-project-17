@@ -8,7 +8,7 @@
 - `project`: `lab18_17`;
 - `run_mode`: `production`;
 - `timeout`: `30` секунд;
-- `max_retries`: число повторных попыток.
+- `max_retries`: `3` — число повторных попыток.
 
 Допустимые значения `run_mode`: `production`, `draft`.
 
