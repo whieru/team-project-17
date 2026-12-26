@@ -18,9 +18,14 @@ def test_project_name():
     assert config.get("service", "project") == "lab18_17"
 
 
-def test_mode_is_allowed():
+def test_run_mode_is_allowed():
     config = read_config(CONFIG_PATH)
-    assert config.get("service", "mode") in {"draft", "production"}
+    assert config.get("service", "run_mode") in {"draft", "production"}
+
+
+def test_run_mode_is_production():
+    config = read_config(CONFIG_PATH)
+    assert config.get("service", "run_mode") == "production"
 
 
 def test_timeout_is_positive():
