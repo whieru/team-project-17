@@ -2,7 +2,13 @@ from pathlib import Path
 
 import pytest
 
-from tools.config_tool import get_max_retries, get_run_mode, get_timeout, read_config
+from tools.config_tool import (
+    get_effective_timeout,
+    get_max_retries,
+    get_run_mode,
+    get_timeout,
+    read_config,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config.ini"
@@ -56,6 +62,10 @@ def test_obsolete_mode_key_is_removed():
 
 def test_timeout_is_positive():
     assert get_timeout(read_config(CONFIG_PATH)) > 0
+
+
+def test_effective_timeout_adds_shutdown_grace_period():
+    assert get_effective_timeout(read_config(CONFIG_PATH)) == 35
 
 
 def test_max_retries_is_integer():
