@@ -4,6 +4,7 @@ import pytest
 
 from tools import config_tool
 from tools.config_tool import (
+    get_effective_timeout,
     get_max_retries,
     get_request_timeout,
     get_run_mode,
@@ -66,6 +67,10 @@ def test_request_timeout_is_positive():
 
 def test_old_timeout_helper_name_is_removed():
     assert not hasattr(config_tool, "get_timeout")
+
+
+def test_effective_timeout_adds_shutdown_grace_period():
+    assert get_effective_timeout(read_config(CONFIG_PATH)) == 35
 
 
 def test_max_retries_is_integer():
