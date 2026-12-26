@@ -32,7 +32,7 @@ def get_request_timeout(config: ConfigParser) -> int:
 
 def get_effective_timeout(config: ConfigParser) -> int:
     """Return timeout including a five-second graceful shutdown grace period."""
-    return get_timeout(config) + 5
+    return get_request_timeout(config) + 5
 
 
 def get_max_retries(config: ConfigParser) -> int:
